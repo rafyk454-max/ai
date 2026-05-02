@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Image Compressor | Compress & Optimize Images Online</title>
+
+  <!-- ✅ SEO Meta Tags -->
+  <meta name="description" content="Free online image compressor — reduce image file size instantly without quality loss. Compress and optimize JPG, PNG, and WEBP images easily.">
+  <meta name="keywords" content="image compressor, online tool, reduce image size, compress PNG, compress JPG, optimize images, web performance, SEO">
+  <meta name="author" content="Your Name">
+
+  <!-- ✅ Favicon (optional) -->
+  <link rel="icon" href="[cdn-icons-png.flaticon.com](https://cdn-icons-png.flaticon.com/512/520/520833.png)" type="image/png">
+
+  <!-- ✅ Google Fonts -->
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap)" rel="stylesheet">
+
+  <!-- ✅ Responsive Styling -->
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8fafc;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #007bff;
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem;
+      box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      max-width: 900px;
+      margin: auto;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 2rem;
+      width: 100%;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+    h1 {
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #333;
+    }
+    .upload-section {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    input[type="file"] {
+      display: none;
+    }
+    label {
+      padding: 12px 25px;
+      background: #007bff;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+    label:hover {
+      background: #0056b3;
+    }
+    .preview img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 1rem;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+    .controls {
+      margin-top: 1.5rem;
+    }
+    .controls input[type=range] {
+      width: 100%;
+      margin: 0.5rem 0;
+    }
+    .controls span {
+      font-weight: 500;
+    }
+    .compress-btn {
+      background: #28a745;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 6px;
+      color: #fff;
+      cursor: pointer;
+      margin-top: 1rem;
+      width: 100%;
+      transition: 0.3s;
+      font-size: 1rem;
+    }
+    .compress-btn:hover {
+      background: #218838;
+    }
+    .output {
+      margin-top: 2rem;
+      text-align: center;
+    }
+    .output img {
+      max-width: 100%;
+      margin-top: 1rem;
+      border-radius: 8px;
+    }
+    .ad-section {
+      text-align: center;
+      margin: 2rem 0;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 3rem;
+      padding: 1rem 0;
+      background: #f1f1f1;
+      color: #555;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.5rem; }
+      .card { padding: 1.2rem; }
+    }
+  </style>
+
+  <!-- ✅ Google AdSense Placeholder -->
+  <!-- Replace YOUR-ADSENSE-ID with your actual AdSense publisher ID -->
+  <script async src="[pagead2.googlesyndication.com](https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR-ADSENSE-ID)" crossorigin="anonymous"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>Smart Image Compressor</h1>
+    <p>Compress & Optimize Images Without Losing Quality</p>
+  </header>
+
+  <main>
+    <div class="ad-section">
+      <!-- Top Ad Placeholder -->
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-YOUR-ADSENSE-ID"
+           data-ad-slot="1234567890"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </div>
+
+    <div class="card">
+      <div class="upload-section">
+        <label for="imageUpload">📁 Choose Image</label>
+        <input type="file" id="imageUpload" accept="image/*">
+        <div class="preview" id="previewArea"></div>
+      </div>
+
+      <div class="controls">
+        <span>Compression Quality: <span id="qualityValue">70%</span></span>
+        <input type="range" id="qualitySlider" min="0.1" max="1" step="0.1" value="0.7">
+        <button class="compress-btn" id="compressBtn">Compress Image</button>
+      </div>
+      <div class="output" id="outputArea"></div>
+    </div>
+
+    <div class="ad-section">
+      <!-- Bottom Ad Placeholder -->
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-YOUR-ADSENSE-ID"
+           data-ad-slot="0987654321"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Smart Image Compressor | Improve your site's speed and SEO performance.
+  </footer>
+
+  <canvas id="canvas" style="display:none;"></canvas>
+
+  <!-- ✅ JavaScript Functionality -->
+  <script>
+    const fileInput = document.getElementById('imageUpload');
+    const previewArea = document.getElementById('previewArea');
+    const qualitySlider = document.getElementById('qualitySlider');
+    const qualityValue = document.getElementById('qualityValue');
+    const compressBtn = document.getElementById('compressBtn');
+    const outputArea = document.getElementById('outputArea');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    let imageData;
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          previewArea.innerHTML = `<img src="${e.target.result}" id="uploadedImage" alt="Preview">`;
+          imageData = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    qualitySlider.addEventListener('input', () => {
+      qualityValue.textContent = Math.round(qualitySlider.value * 100) + '%';
+    });
+
+    compressBtn.addEventListener('click', () => {
+      if (!imageData) {
+        alert('Please upload an image first.');
+        return;
+      }
+
+      const img = new Image();
+      img.src = imageData;
+      img.onload = () => {
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.drawImage(img, 0, 0, img.width, img.height);
+
+        canvas.toBlob((blob) => {
+          const compressedURL = URL.createObjectURL(blob);
+          const sizeInKB = (blob.size / 1024).toFixed(2);
+          outputArea.innerHTML = `
+            <p><strong>Compressed Image (${sizeInKB} KB)</strong></p>
+            <img src="${compressedURL}" alt="Compressed">
+            <br>
+            <a href="${compressedURL}" download="compressed-image.jpg">
+              <button class="compress-btn" style="background:#007bff;margin-top:1rem">Download Image</button>
+            </a>
+          `;
+        }, 'image/jpeg', parseFloat(qualitySlider.value));
+      };
+    });
+
+    (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+
+</body>
+</html>
